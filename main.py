@@ -1,22 +1,30 @@
 import os
 
 LINE = (
-    "Happy New Year, Marcus: I'm out today and back tomorrow, and if this "
-    "is about the spreadsheet I promised in December, December-me has quit "
-    "without notice and left January-me no forwarding address."
+    "Happy New Year, Marcus: I'm out today, back tomorrow, and about the "
+    "spreadsheet I promised you in December, December-me quit without "
+    "notice and left January-me to face you."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    for target in (out_dir, "/output", "./output"):
+def write_entry():
+    assert 1 <= len(LINE) <= 280
+    assert LINE.count(".") == 1
+    targets = []
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        targets.append(os.path.join(out_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join("output", "entry.txt"))
+    for path in targets:
         try:
-            os.makedirs(target, exist_ok=True)
-            with open(os.path.join(target, "entry.txt"), "w", encoding="utf-8") as fh:
+            os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+            with open(path, "w", encoding="utf-8") as fh:
                 fh.write(LINE + "\n")
         except OSError:
             pass
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
+    print(LINE)
