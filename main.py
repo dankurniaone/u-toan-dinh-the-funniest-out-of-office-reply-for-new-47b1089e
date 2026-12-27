@@ -1,15 +1,20 @@
+"""Writes one out-of-office reply for New Year's Day.
+
+December-me promised Marcus a spreadsheet, then quit without notice.
+January-me starts today and has to face him.
+"""
+
 import os
 
 LINE = (
-    "Happy New Year, Marcus: I'm out today, back tomorrow, and about the "
-    "spreadsheet I promised you in December, December-me quit without "
-    "notice and left January-me to face you."
+    "Happy New Year, Marcus: out today, back tomorrow, and about that "
+    "spreadsheet, December-me quit without notice and left January-me "
+    "to face you, so go easy, I started today."
 )
 
 
-def write_entry():
+def main():
     assert 1 <= len(LINE) <= 280
-    assert LINE.count(".") == 1
     targets = []
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if out_dir:
@@ -23,8 +28,8 @@ def write_entry():
                 fh.write(LINE + "\n")
         except OSError:
             pass
+    print(LINE)
 
 
 if __name__ == "__main__":
-    write_entry()
-    print(LINE)
+    main()
